@@ -58,9 +58,6 @@ export default async function HomePage() {
         </div>
       </section>
       <PhotoshootSection />
-      <footer className="border-t border-neutral-100 bg-white py-10 text-center text-sm text-neutral-500">
-        © {new Date().getFullYear()} NCR Yards · Delhi NCR real estate, done professionally.
-      </footer>
     </>
   );
 }

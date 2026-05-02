@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import { Home, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useGate } from "@/context/gate-context";
 import {
@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { NavHoverDropdown } from "@/components/layout/nav-hover-dropdown";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { NAV_FLATMATE_ITEMS, NAV_PURCHASE_ITEMS, NAV_RENTAL_ITEMS } from "@/lib/nav-links";
 
 type NavItem = { label: string; href: string };
@@ -75,17 +76,12 @@ export function Navbar() {
       }
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className={`flex items-center gap-2 ${hero ? "text-white" : "text-neutral-900"}`}>
-          <span
-            className={
-              hero
-                ? "flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25"
-                : "flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-900 text-white"
-            }
-          >
-            <Home className="h-5 w-5" aria-hidden />
-          </span>
-          <span className="text-lg font-semibold tracking-tight">NCR Yards</span>
+        <Link
+          href="/"
+          className="flex h-16 shrink-0 items-center gap-2 rounded-lg outline-none ring-offset-2 focus-visible:ring-2 focus-visible:ring-neutral-900/30"
+        >
+          <BrandLogo size="md" onHero={hero} priority />
+          <span className="sr-only">NCR Yards</span>
         </Link>
 
         <nav className="hidden items-center gap-0.5 md:flex">
@@ -199,7 +195,9 @@ export function Navbar() {
               <Menu className="h-5 w-5 text-neutral-500" aria-hidden />
               Menu
             </DialogTitle>
-            <p className="mt-1 text-sm font-semibold text-neutral-900">NCR Yards</p>
+            <div className="mt-3 flex items-center">
+              <BrandLogo size="sm" />
+            </div>
           </DialogHeader>
 
           <div className="flex-1 overflow-y-auto px-3 pb-6">

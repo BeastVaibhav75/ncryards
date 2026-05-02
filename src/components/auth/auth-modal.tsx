@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useGate } from "@/context/gate-context";
+import { BrandLogo } from "@/components/layout/brand-logo";
+
 export function AuthModal() {
   const {
     authModalOpen,
@@ -21,8 +23,13 @@ export function AuthModal() {
     <Dialog open={authModalOpen} onOpenChange={setAuthModalOpen}>
       <DialogContent className="max-w-md border-neutral-200 p-0 overflow-hidden">
         <div className="px-6 pt-6 pb-2">
-          <DialogTitle className="text-xl">Welcome to NCR Yards</DialogTitle>
-          <DialogDescription>Sign in to enquire, book visits, or reach our team.</DialogDescription>
+          <div className="mb-4 flex justify-center">
+            <BrandLogo size="md" />
+          </div>
+          <DialogTitle className="text-center text-xl">Welcome to NCR Yards</DialogTitle>
+          <DialogDescription className="text-center">
+            Sign in to enquire, book visits, or reach our team.
+          </DialogDescription>
         </div>
         <Tabs
           value={authDefaultTab}

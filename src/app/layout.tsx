@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/app-providers";
 import { Navbar } from "@/components/layout/navbar";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { StickyPostCta } from "@/components/layout/sticky-post-cta";
 import { AuthModal } from "@/components/auth/auth-modal";
 import { InquiryDialog } from "@/components/inquiry/inquiry-dialog";
@@ -31,6 +32,7 @@ export default function RootLayout({
         <AppProviders>
           <Navbar />
           <main className="min-h-screen">{children}</main>
+          <SiteFooter />
           <StickyPostCta />
           <AuthModal />
           <InquiryDialog />
